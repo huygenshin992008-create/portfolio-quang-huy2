@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Quang Huy — Portfolio Cá Nhân</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Lora & Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            nightBase: '#0e1324',
+            duskPlum: '#1b1930',
+            amberGlow: '#f2c997',
+            petalRose: '#e8b5c2',
+            mistText: '#f5efe7',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #0e1324;
+      --bg-plum: #1b1930;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: #f5efe7;
+      background: linear-gradient(145deg, var(--bg-deep) 0%, #141931 48%, var(--bg-plum) 100%);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Twilight sky gradient */
+    .twilight-sky {
+      position: fixed;
+      inset: 0;
+      z-index: -4;
+      background: linear-gradient(-45deg, #0e1324, #151a33, #1b1930, #162134);
+      background-size: 320% 320%;
+      animation: skyBreath 28s ease-in-out infinite;
+    }
+
+    @keyframes skyBreath {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 48%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Aurora mist layers */
+    .aurora-mist {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: -3;
+      opacity: 0.36;
+      animation: mistDrift 24s ease-in-out infinite alternate;
+    }
+
+    .mist-1 {
+      width: 58vw; height: 32vw; max-width: 760px; max-height: 440px;
+      background: radial-gradient(ellipse, rgba(242, 201, 151, 0.28), transparent 72%);
+      top: -10%; left: -8%;
+    }
+
+    .mist-2 {
+      width: 52vw; height: 36vw; max-width: 700px; max-height: 460px;
+      background: radial-gradient(ellipse, rgba(232, 181, 194, 0.22), transparent 72%);
+      top: 36%; right: -12%;
+      animation-duration: 30s; animation-delay: -7s;
+    }
+
+    .mist-3 {
+      width: 62vw; height: 30vw; max-width: 800px; max-height: 380px;
+      background: radial-gradient(ellipse, rgba(130, 158, 210, 0.24), transparent 74%);
+      bottom: -8%; left: 16%;
+      animation-duration: 26s; animation-delay: -12s;
+    }
+
+    @keyframes mistDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(44px, -22px) scale(1.08); }
+    }
+
+    /* Subtle film grain */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    #nature-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism cards */
+    .glass-card {
+      background: rgba(255, 248, 240, 0.055);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 241, 224, 0.14);
+      border-radius: 1.5rem;
+      box-shadow:
+        0 18px 42px -20px rgba(7, 9, 20, 0.6),
+        inset 0 1px 0 rgba(255, 250, 244, 0.12);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.45s ease,
+                  border-color 0.45s ease,
+                  box-shadow 0.45s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 248, 240, 0.085);
+      border-color: rgba(242, 201, 151, 0.35);
+      box-shadow:
+        0 24px 52px -20px rgba(7, 9, 20, 0.72),
+        0 0 28px -10px rgba(242, 201, 151, 0.22);
+    }
+
+    .arch-wrapper { border-radius: 9999px 9999px 2rem 2rem; }
+    .arch-inner { border-radius: 9999px 9999px 1.5rem 1.5rem; }
+
+    /* Interactive character emotes */
+    .emote-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .emote-aura {
+      position: absolute;
+      bottom: 8px;
+      width: 112px;
+      height: 112px;
+      border-radius: 9999px;
+      pointer-events: none;
+      filter: blur(18px);
+      opacity: 0.55;
+      animation: auraPulse 3.6s ease-in-out infinite;
+    }
+
+    .emote-aura.paimon { background: radial-gradient(circle, rgba(168, 197, 240, 0.55), transparent 70%); }
+    .emote-aura.hutao  { background: radial-gradient(circle, rgba(232, 181, 194, 0.55), transparent 70%); }
+    .emote-aura.zhongli{ background: radial-gradient(circle, rgba(242, 201, 151, 0.58), transparent 70%); }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.42; }
+      50% { transform: scale(1.12); opacity: 0.72; }
+    }
+
+    .emote-img {
+      position: relative;
+      z-index: 2;
+      width: 114px;
+      height: 122px;
+      object-fit: contain;
+      transform-origin: bottom center;
+      filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.38));
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .emote-stage:hover .emote-img {
+      filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 14px rgba(242, 201, 151, 0.55));
+    }
+
+    .emote-paimon { animation: paimonFloat 3.4s ease-in-out infinite; }
+    .emote-hutao  { animation: hutaoHop 2.6s ease-in-out infinite; }
+    .emote-zhongli{ animation: zhongliSway 4.8s ease-in-out infinite; }
+
+    @keyframes paimonFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    @keyframes hutaoHop {
+      0%, 100% { transform: translateY(0px) scale(1, 1) rotate(0deg); }
+      35% { transform: translateY(-9px) scale(0.98, 1.03) rotate(-3deg); }
+      70% { transform: translateY(1px) scale(1.03, 0.96) rotate(2deg); }
+    }
+
+    @keyframes zhongliSway {
+      0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+      50% { transform: translateY(-5px) rotate(1.6deg); }
+    }
+
+    .emote-stage.boing .emote-img {
+      animation: emoteBoing 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes emoteBoing {
+      0% { transform: scale(1, 1) rotate(0deg); }
+      30% { transform: scale(1.14, 0.86) rotate(-6deg); }
+      60% { transform: scale(0.94, 1.09) rotate(5deg); }
+      100% { transform: scale(1, 1) rotate(0deg); }
+    }
+
+    .emote-shadow {
+      width: 68px;
+      height: 10px;
+      margin-top: 2px;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse, rgba(0, 0, 0, 0.45), transparent 72%);
+      animation: shadowBreath 3.4s ease-in-out infinite;
+    }
+
+    @keyframes shadowBreath {
+      0%, 100% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(0.76); opacity: 0.28; }
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: rgba(255, 250, 244, 0.95);
+      color: #181c30;
+      border-radius: 1rem;
+      box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 12px;
+      height: 12px;
+      background: rgba(255, 250, 244, 0.95);
+    }
+
+    .emote-stage:hover .speech-bubble { transform: translateY(-2px); }
+
+    /* Centered glowing animated "Độc thân" badge */
+    .status-solo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      width: 100%;
+      margin: auto 0;
+      padding: 0.5rem 0;
+      gap: 0.5rem;
+      font-family: "Lora", Georgia, serif;
+      font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+      font-style: italic;
+      font-weight: 600;
+      text-align: center;
+      color: #ffe8cc;
+      text-shadow: 0 0 18px rgba(242, 201, 151, 0.45), 0 0 32px rgba(232, 181, 194, 0.22);
+      background: linear-gradient(110deg, #fffaf4 0%, #f2c997 45%, #e8b5c2 75%, #fffaf4 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: soloShimmer 4.5s ease-in-out infinite, soloFloat 3.2s ease-in-out infinite;
+    }
+
+    .status-solo::after {
+      content: "✦";
+      font-style: normal;
+      font-size: 0.95rem;
+      -webkit-text-fill-color: #f2c997;
+      animation: soloSparkle 2.4s ease-in-out infinite;
+    }
+
+    @keyframes soloShimmer {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+    }
+
+    @keyframes soloFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    @keyframes soloSparkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.9) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.25) rotate(18deg); }
+    }
+
+    /* Collapsible project accordions */
+    details.proj-acc > summary { list-style: none; }
+    details.proj-acc > summary::-webkit-details-marker { display: none; }
+    details.proj-acc[open] > summary .fa-chevron-down { transform: rotate(180deg); }
+    details.proj-acc > summary .fa-chevron-down { transition: transform 0.25s ease; }
+
+    /* Project detail modal */
+    #project-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      display: none;
+    }
+    #project-modal.open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(5, 8, 17, 0.84);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Integrated PDF reader modal */
+    #pdf-reader-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+    }
+    #pdf-reader-modal.open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(5, 8, 17, 0.88);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Lightbox modal */
+    .gallery-thumb { cursor: zoom-in; }
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(6, 9, 18, 0.86);
+      backdrop-filter: blur(8px);
+    }
+    #lightbox.open { display: flex; }
+    #lightbox-box {
+      max-width: min(92vw, 960px);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    #lightbox-img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+    #lightbox-caption { color: #f4f1ea; font-size: 0.95rem; text-align: center; }
+    #lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      background: rgba(20, 24, 38, 0.85);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .nav-link { transition: color 0.3s ease, background-color 0.3s ease; }
+    .nav-link.active { color: #fff9f2; background: rgba(242, 201, 151, 0.18); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+<link
+  href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap"
+  rel="stylesheet"
+/>
+<style>
+  body.intro-locked {
+    overflow: hidden;
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  }
+
+  #intro-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    overflow: hidden;
+    background: #090d1a;
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  }
+
+  .intro-curtain {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.6%;
+    background:
+      radial-gradient(circle at 22% 24%, rgba(56, 189, 248, 0.24), transparent 46%),
+      radial-gradient(circle at 82% 76%, rgba(242, 201, 151, 0.22), transparent 48%),
+      linear-gradient(150deg, #090d1a 0%, #121a34 55%, #1c1530 100%);
+    transition: transform 1.3s cubic-bezier(0.77, 0, 0.175, 1);
+    will-change: transform;
+  }
+  .intro-curtain.left { left: 0; border-right: 1px solid rgba(242, 201, 151, 0.24); }
+  .intro-curtain.right { right: 0; border-left: 1px solid rgba(242, 201, 151, 0.24); }
+
+  .intro-beam {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent 36%, rgba(255, 243, 214, 0.65) 50%, transparent 64%);
+    transform: translateX(-110%);
+    transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  }
+
+  .intro-box {
+    position: relative;
+    z-index: 4;
+    max-width: 660px;
+    width: 100%;
+    padding: 38px 28px 34px;
+    border-radius: 30px;
+    text-align: center;
+    background: rgba(13, 19, 38, 0.72);
+    border: 1px solid rgba(255, 241, 224, 0.16);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 34px 80px -24px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 250, 244, 0.14);
+    transition: opacity 0.7s ease, transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s ease;
+  }
+
+  .intro-emote-chip {
+    position: absolute;
+    font-size: 1.25rem;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+    animation: introChipFloat 3.6s ease-in-out infinite;
+  }
+
+  @keyframes introChipFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-9px) scale(1.12); }
+  }
+
+  .intro-pill {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #e2e8f0;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    margin-bottom: 14px;
+  }
+
+  .intro-title {
+    font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+    font-size: clamp(2.05rem, 4.8vw, 3.15rem);
+    font-weight: 700;
+    line-height: 1.12;
+    color: #f8fafc;
+    margin: 0 0 14px;
+  }
+  .intro-title span {
+    background: linear-gradient(110deg, #93c5fd 0%, #bae6fd 45%, #fde68a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .intro-sub {
+    font-family: "Lora", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    color: #e2e8f0;
+    max-width: 470px;
+    margin: 0 auto 26px;
+    line-height: 1.55;
+  }
+
+  .intro-orb-stage {
+    position: relative;
+    max-width: 400px;
+    height: 176px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .intro-orb-node {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.25s ease;
+  }
+  .intro-orb-node:hover { transform: translateY(-4px) scale(1.04); }
+  .intro-orb-node.side { position: absolute; bottom: 18px; }
+  .intro-orb-node.left { left: 26px; }
+  .intro-orb-node.right { right: 26px; }
+  .intro-orb-node.main { z-index: 2; }
+
+  .intro-orb-sphere {
+    width: 96px;
+    height: 96px;
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 2px solid rgba(147, 197, 253, 0.55);
+    background: radial-gradient(circle at 35% 28%, rgba(226, 240, 255, 0.45), rgba(30, 58, 95, 0.85) 68%, rgba(15, 23, 42, 0.95) 100%);
+    box-shadow: 0 0 28px rgba(125, 211, 252, 0.35), inset 0 0 18px rgba(255, 255, 255, 0.2);
+    animation: introSphereFloat 3.4s ease-in-out infinite;
+  }
+  .intro-orb-node.side .intro-orb-sphere { width: 56px; height: 56px; border-width: 1.5px; animation-duration: 4.1s; }
+  .intro-orb-node.left .intro-orb-sphere {
+    border-color: rgba(196, 181, 253, 0.45);
+    background: radial-gradient(circle at 35% 28%, rgba(243, 232, 255, 0.32), rgba(59, 46, 84, 0.85) 72%, rgba(15, 23, 42, 0.95) 100%);
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.25);
+  }
+  .intro-orb-node.right .intro-orb-sphere {
+    border-color: rgba(253, 230, 138, 0.42);
+    background: radial-gradient(circle at 35% 28%, rgba(254, 243, 199, 0.32), rgba(74, 62, 48, 0.85) 72%, rgba(15, 23, 42, 0.95) 100%);
+    box-shadow: 0 0 20px rgba(242, 201, 151, 0.22);
+  }
+
+  .intro-orb-face { width: 54px; height: 36px; color: #f8fafc; }
+  .intro-orb-node.side .intro-orb-face { width: 34px; height: 24px; }
+  .intro-orb-img {
+    width: 82%;
+    height: 82%;
+    object-fit: contain;
+    border-radius: 9999px;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+  }
+
+  .intro-orb-label {
+    margin-top: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #bae6fd;
+    text-shadow: 0 0 12px rgba(125, 211, 252, 0.65);
+  }
+  .intro-orb-node.side .intro-orb-label { font-size: 0.66rem; color: #cbd5e1; text-shadow: none; }
+
+  @keyframes introSphereFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+
+  .intro-btn {
+    position: relative;
+    overflow: hidden;
+    padding: 13px 32px;
+    border: 0;
+    border-radius: 999px;
+    font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: #0f172a;
+    background: linear-gradient(100deg, #fde68a 0%, #f5d0a9 52%, #bae6fd 100%);
+    cursor: pointer;
+    box-shadow: 0 0 28px rgba(186, 230, 253, 0.35), 0 14px 30px -10px rgba(0, 0, 0, 0.65);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+  }
+  .intro-btn:hover { transform: translateY(-2px) scale(1.04); }
+
+  #intro-splash.is-opening { pointer-events: none; background: transparent; }
+  #intro-splash.is-opening .intro-curtain.left { transform: translateX(-104%); }
+  #intro-splash.is-opening .intro-curtain.right { transform: translateX(104%); }
+  #intro-splash.is-opening .intro-beam { opacity: 1; transform: translateX(110%); }
+  #intro-splash.is-opening .intro-box { opacity: 0; transform: scale(1.1); filter: blur(10px); }
+
+  body > header, body > main {
+    transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.05s ease;
+  }
+  body.intro-locked > header, body.intro-locked > main {
+    transform: scale(0.965);
+    opacity: 0.35;
+  }
+</style></head>
+<body class="font-sans antialiased intro-locked selection:bg-[#f2c997]/30 selection:text-[#fff9f2]">
+  <!-- Twilight background layers -->
+  <div id="intro-splash" role="dialog" aria-modal="true" aria-label="Màn hình chào Portfolio">
+  <div class="intro-curtain left"></div>
+  <div class="intro-curtain right"></div>
+  <div class="intro-beam"></div>
+
+  <div class="intro-box">
+    <div class="intro-orb-stage">
+      <span class="intro-emote-chip" style="top: 6px; left: 54px;">🪐</span>
+      <span class="intro-emote-chip" style="top: 8px; right: 56px; animation-delay: -1.1s;">✨</span>
+      <span class="intro-emote-chip" style="bottom: 4px; left: 108px; animation-delay: -2.2s;">🧪</span>
+      <span class="intro-emote-chip" style="top: 72px; right: 8px; animation-delay: -1.7s;">🚀</span>
+
+      <div class="intro-orb-node side left" data-labels="Hu Tao | Hi! | ✨">
+        <div class="intro-orb-sphere">
+          <img
+            src="Images/hutao.png"
+            alt="Hu Tao"
+            class="intro-orb-img"
+            onerror="if(!this.dataset.r){this.dataset.r=1;this.src='images/hutao.png';}else{this.style.display='none';this.nextElementSibling.style.display='block';}"
+          />
+          <svg class="intro-orb-face" style="display:none" viewBox="0 0 60 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="17" r="2.6" fill="currentColor"/>
+            <circle cx="40" cy="17" r="2.6" fill="currentColor"/>
+            <path d="M22 25 Q30 32 38 25" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="intro-orb-label">Hu Tao</span>
+      </div>
+
+      <div class="intro-orb-node main" data-labels="Paimon | Ehe~ | Vào nào!">
+        <div class="intro-orb-sphere">
+          <img
+            src="Images/paimon.png"
+            alt="Paimon"
+            class="intro-orb-img"
+            onerror="if(!this.dataset.r){this.dataset.r=1;this.src='images/paimon.png';}else{this.style.display='none';this.nextElementSibling.style.display='block';}"
+          />
+          <svg class="intro-orb-face" style="display:none" viewBox="0 0 60 40" fill="none" aria-hidden="true">
+            <circle cx="19" cy="16" r="3" fill="currentColor"/>
+            <circle cx="41" cy="16" r="3" fill="currentColor"/>
+            <path d="M21 25 Q30 34 39 25" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="intro-orb-label">Paimon</span>
+      </div>
+
+      <div class="intro-orb-node side right" data-labels="Zhongli | Mời vào | 🍵">
+        <div class="intro-orb-sphere">
+          <img
+            src="Images/zhongli.png"
+            alt="Zhongli"
+            class="intro-orb-img"
+            onerror="if(!this.dataset.r){this.dataset.r=1;this.src='images/zhongli.png';}else{this.style.display='none';this.nextElementSibling.style.display='block';}"
+          />
+          <svg class="intro-orb-face" style="display:none" viewBox="0 0 60 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="17" r="2.6" fill="currentColor"/>
+            <circle cx="40" cy="17" r="2.6" fill="currentColor"/>
+            <path d="M22 25 Q30 32 38 25" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="intro-orb-label">Zhongli</span>
+      </div>
+    </div>
+
+    <span class="intro-pill">MSSV 26001033</span>
+    <h1 class="intro-title">Portfolio <span>Cá Nhân</span> của<br /><span>Nguyễn Quang Huy</span></h1>
+    <p class="intro-sub">
+      Hành trình học tập môn Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo tại Trường ĐH Khoa học Tự nhiên — ĐHQGHN.
+    </p>
+    <button id="intro-start-btn" type="button" class="intro-btn">Let's get started &rarr;</button>
+  </div>
+</div>
+  <div class="twilight-sky"></div>
+  <div class="aurora-mist mist-1"></div>
+  <div class="aurora-mist mist-2"></div>
+  <div class="aurora-mist mist-3"></div>
+  <canvas id="nature-canvas"></canvas>
+  <div class="film-grain"></div>
+
+  <!-- Define image fallback helpers before inline <img> onerror handlers run -->
+  <script>
+    function setPhotoFallback(img, title, subtitle) {
+      if (!img) return;
+      const curSrc = img.getAttribute('src') || '';
+      if (!img.dataset.imagesCapRetry && curSrc.startsWith('images/')) {
+        img.dataset.imagesCapRetry = '1';
+        img.src = 'Images/' + curSrc.slice('images/'.length);
+        return;
+      }
+      if (!img.dataset.rootRetry && curSrc.startsWith('images/')) {
+        img.dataset.rootRetry = '1';
+        img.src = curSrc.replace(/^images\//, '');
+        return;
+      }
+      if (!img.dataset.lowerRetry) {
+        img.dataset.lowerRetry = '1';
+        const cur = img.getAttribute('src') || '';
+        const lower = cur.toLowerCase();
+        if (lower !== cur) {
+          img.src = lower;
+          return;
+        }
+      }
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = '1';
+      const label = String(title || 'Ảnh').trim();
+      const sub = String(subtitle || '').trim();
+      const safeLabel = label.replace(/[<>&"]/g, '');
+      const safeSub = sub.replace(/[<>&"]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e2442"/>
+            <stop offset="100%" stop-color="#12162b"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="400" rx="28" fill="url(#bg)"/>
+        <circle cx="200" cy="165" r="56" fill="rgba(242,201,151,0.16)" stroke="rgba(242,201,151,0.5)" stroke-width="2"/>
+        <text x="200" y="182" text-anchor="middle" fill="#f2c997" font-family="Lora, Georgia, serif" font-size="48" font-weight="700">${safeLabel.slice(0, 1).toUpperCase()}</text>
+        <text x="200" y="255" text-anchor="middle" fill="#fffaf4" font-family="sans-serif" font-size="20" font-weight="600">${safeLabel}</text>
+        <text x="200" y="286" text-anchor="middle" fill="#e5dacd" font-family="sans-serif" font-size="14">${safeSub}</text>
+      </svg>`;
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function setEmoteFallback(img, label, accent = '#f2c997') {
+      if (!img) return;
+      const curSrc = img.getAttribute('src') || '';
+      if (!img.dataset.imagesCapRetry && curSrc.startsWith('images/')) {
+        img.dataset.imagesCapRetry = '1';
+        img.src = 'Images/' + curSrc.slice('images/'.length);
+        return;
+      }
+      if (!img.dataset.rootRetry && curSrc.startsWith('images/')) {
+        img.dataset.rootRetry = '1';
+        img.src = curSrc.replace(/^images\//, '');
+        return;
+      }
+      if (!img.dataset.lowerRetry) {
+        img.dataset.lowerRetry = '1';
+        const cur = img.getAttribute('src') || '';
+        const lower = cur.toLowerCase();
+        if (lower !== cur) {
+          img.src = lower;
+          return;
+        }
+      }
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = '1';
+      const safeLabel = String(label || '?').replace(/[<>&"]/g, '');
+      const safeAccent = String(accent || '#f2c997').replace(/[<>&"]/g, '');
+      const initial = safeLabel.slice(0, 1).toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 150">
+        <defs>
+          <radialGradient id="bg" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="${safeAccent}" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#141931" stop-opacity="0.95"/>
+          </radialGradient>
+        </defs>
+        <circle cx="70" cy="72" r="54" fill="url(#bg)" stroke="${safeAccent}" stroke-width="2.5"/>
+        <text x="70" y="84" text-anchor="middle" fill="#fffaf4" font-family="Lora, Georgia, serif" font-size="42" font-weight="700">${initial}</text>
+        <text x="70" y="139" text-anchor="middle" fill="${safeAccent}" font-family="sans-serif" font-size="13" font-weight="600">${safeLabel}</text>
+      </svg>`;
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+  </script>
+
+  <!-- Top pill navigation -->
+  <header class="fixed top-4 sm:top-6 left-0 right-0 z-50 px-4">
+    <nav class="max-w-fit mx-auto flex items-center gap-1 sm:gap-2 px-2.5 py-2 rounded-full bg-[#12162b]/70 backdrop-blur-xl border border-[#fff3e4]/15 shadow-xl shadow-black/25">
+      <a href="#gioi-thieu" class="hidden sm:flex items-center gap-2 pl-3 pr-2 py-1 text-sm font-serif italic text-[#f2c997]">
+        <span>Q. Huy</span>
+        <span class="w-1 h-1 rounded-full bg-[#f2c997]/60"></span>
+      </a>
+      <a href="#gioi-thieu" data-section="gioi-thieu" class="nav-link active px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#e9dfd3]/80 hover:text-[#fff9f2]">Giới thiệu</a>
+      <a href="#du-an" data-section="du-an" class="nav-link px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#e9dfd3]/80 hover:text-[#fff9f2]">Dự án</a>
+      <a href="#tong-ket" data-section="tong-ket" class="nav-link px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#e9dfd3]/80 hover:text-[#fff9f2]">Tổng kết</a>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-5 sm:px-8 pt-28 sm:pt-36 pb-20 space-y-28 sm:space-y-36">
+    <!-- 1. GIỚI THIỆU -->
+    <section id="gioi-thieu" class="scroll-mt-28 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-2 text-xs sm:text-sm tracking-[0.18em] uppercase text-[#f2c997] font-medium">
+              <span class="w-6 h-[1px] bg-[#f2c997]/60"></span>
+              01 • Giới thiệu
+            </span>
+            <span class="px-3 py-0.5 rounded-full text-xs font-medium tracking-widest bg-[#f2c997]/15 text-[#fce1bf] border border-[#f2c997]/30">
+              26001033
+            </span>
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-[#fffaf4] leading-[1.15] tracking-tight">
+            Nguyễn Quang Huy <span class="italic font-medium text-[#f2c997]">là ai?</span>
+          </h1>
+        </div>
+
+        <!-- Paimon interactive emote -->
+        <div class="emote-stage self-start md:self-auto" data-char="paimon">
+          <div class="speech-bubble px-3.5 py-1.5 text-xs font-medium mb-2 whitespace-nowrap">
+            Ehe~ Đây là Huy nè!
+          </div>
+          <div class="emote-aura paimon"></div>
+          <img
+            src="images/paimon.png"
+            class="emote-img emote-paimon"
+            alt="Paimon"
+            onerror="setEmoteFallback(this, 'Paimon', '#a8c5f0')"
+          />
+          <div class="emote-shadow"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 reveal">
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="glass-card p-4 sm:p-5 sm:col-span-2">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-[#e8b5c2] font-medium mb-1.5 flex items-center gap-2">
+              <i class="fa-solid fa-flask-vial"></i> Hiện tại
+            </p>
+            <p class="text-sm sm:text-base text-[#fffaf4] leading-relaxed font-medium">
+              Sinh viên K71 Tài năng Hóa học, thuộc Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội.
+            </p>
+          </div>
+
+          <div class="glass-card p-4 sm:p-5 sm:col-span-2">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-[#a8c5f0] font-medium mb-1.5 flex items-center gap-2">
+              <i class="fa-solid fa-graduation-cap"></i> Trung học phổ thông
+            </p>
+            <p class="text-sm sm:text-base text-[#f5efe7]/90 leading-relaxed">
+              Cựu học sinh chuyên Hóa của trường THPT chuyên Lê Hồng Phong, Ninh Bình (Nam Định cũ).
+            </p>
+          </div>
+
+          <div class="glass-card p-4 sm:p-5">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-[#f2c997] font-medium mb-1.5 flex items-center gap-2">
+              <i class="fa-solid fa-fire"></i> Ngày sinh
+            </p>
+            <p class="font-serif text-lg font-semibold text-[#fffaf4]">09/09/2008</p>
+            <p class="text-xs text-[#e5dacd]/80 mt-0.5 leading-relaxed">Tuổi Chuột, cung Xử Nữ, mệnh Hỏa</p>
+          </div>
+
+          <div class="glass-card p-4 sm:p-5">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-[#c3d3f0] font-medium mb-1.5 flex items-center gap-2">
+              <i class="fa-solid fa-location-dot"></i> Quê quán
+            </p>
+            <p class="font-serif text-lg font-semibold text-[#fffaf4]">Ninh Bình</p>
+            <p class="text-xs text-[#e5dacd]/80 mt-0.5 leading-relaxed">(Nam Định cũ), Việt Nam</p>
+          </div>
+
+          <div class="glass-card p-4 sm:p-5 sm:col-span-2">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-[#b4e0c8] font-medium mb-1.5 flex items-center gap-2">
+              <i class="fa-regular fa-face-laugh-beam"></i> Tính cách
+            </p>
+            <p class="text-sm text-[#f5efe7]/90 leading-relaxed">
+              Vui vẻ, hòa đồng với mọi người xung quanh, hài hước, vui nhộn.
+            </p>
+          </div>
+
+          <div class="glass-card p-4 sm:p-5">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-[#d6c2f2] font-medium mb-1.5 flex items-center gap-2">
+              <i class="fa-solid fa-chess-knight"></i> Sở thích
+            </p>
+            <p class="text-sm text-[#f5efe7]/90 leading-relaxed">
+              Thích mày mò, tìm hiểu về Hóa học, đam mê đá bóng và chơi cờ vua.
+            </p>
+          </div>
+
+          <div class="glass-card p-4 sm:p-5 flex flex-col justify-between">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-[#e8b5c2] font-medium mb-1.5 flex items-center gap-2">
+              <i class="fa-regular fa-heart"></i> Trạng thái tình cảm
+            </p>
+            <p class="status-solo">Độc thân</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="arch-wrapper glass-card p-3 w-full">
+            <div class="arch-inner relative aspect-[4/4.3] w-full overflow-hidden bg-gradient-to-b from-[#252a4c] via-[#2c2240] to-[#141930]">
+              <img
+                src="images/chan-dung.jpg"
+                alt="Nguyễn Quang Huy"
+                data-caption="Ảnh tốt nghiệp THPT chuyên Lê Hồng Phong — Nguyễn Quang Huy"
+                class="w-full h-full object-cover object-top gallery-thumb transition-transform duration-700 hover:scale-105"
+                onclick="openLightbox(this)"
+                onerror="setPhotoFallback(this, 'Chân dung tốt nghiệp', 'Nguyễn Quang Huy')"
+              />
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0e1324]/90 to-transparent"></div>
+              <p class="absolute bottom-3 left-4 right-4 text-xs text-[#f5efe7]/90 font-serif italic">
+                Ảnh tốt nghiệp THPT chuyên Lê Hồng Phong
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card p-4 sm:p-5">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-[#f2c997] font-medium mb-1.5 flex items-center gap-2">
+              <i class="fa-solid fa-compass"></i> Mục tiêu học tập &amp; định hướng
+            </p>
+            <p class="text-xs sm:text-sm text-[#f5efe7]/85 leading-relaxed">
+              Trở thành người nghiên cứu Hóa học vững nền tảng, kết hợp công nghệ số và trí tuệ nhân tạo để giải quyết các bài toán thực tiễn.
+            </p>
+          </div>
+
+          <div class="glass-card p-4 sm:p-5">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-[#e8b5c2] font-medium mb-1.5 flex items-center gap-2">
+              <i class="fa-solid fa-folder-open"></i> Mục tiêu của Portfolio
+            </p>
+            <p class="text-xs sm:text-sm text-[#f5efe7]/85 leading-relaxed">
+              Hệ thống hóa hành trình học tập môn Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo, thể hiện các kỹ năng số đã rèn luyện và lưu trữ sản phẩm cá nhân để dễ dàng truy cập, chia sẻ.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery kỷ niệm -->
+      <div class="space-y-4 pt-2 reveal">
+        <div class="flex items-center justify-between gap-4">
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-[#fffaf4]">
+            Góc <span class="italic text-[#f2c997]">hình ảnh kỷ niệm</span>
+          </h3>
+          <span class="text-xs text-[#e5dacd]/60 hidden sm:inline">Bấm vào ảnh để phóng to</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-card p-2.5 overflow-hidden group">
+            <div class="relative aspect-square rounded-2xl overflow-hidden bg-[#1a2038]">
+              <img
+                src="images/khoa-hoa-70-nam.jpg"
+                alt="Kỷ niệm 70 năm truyền thống Khoa Hóa học (1956 - 2026)"
+                class="w-full h-full object-cover rounded-xl gallery-thumb transition-transform duration-700 group-hover:scale-105"
+                onclick="openLightbox(this)"
+                onerror="setPhotoFallback(this, '70 năm Khoa Hóa học', '1956 - 2026')"
+              />
+            </div>
+            <p class="text-xs text-[#e9dfd3]/85 mt-2.5 px-1 leading-snug">
+              Kỷ niệm 70 năm truyền thống Khoa Hóa học (1956 - 2026)
+            </p>
+          </div>
+
+          <div class="glass-card p-2.5 overflow-hidden group">
+            <div class="relative aspect-square rounded-2xl overflow-hidden bg-[#1a2038]">
+              <img
+                src="images/toa-nha-khoa-hoa.jpg"
+                alt="Khoa Hóa học (Nguồn: Facebook Khoa Hóa — ĐH Khoa học Tự nhiên)"
+                class="w-full h-full object-cover rounded-xl gallery-thumb transition-transform duration-700 group-hover:scale-105"
+                onclick="openLightbox(this)"
+                onerror="setPhotoFallback(this, 'Tòa nhà Khoa Hóa học', 'HUS - ĐHQGHN')"
+              />
+            </div>
+            <p class="text-xs text-[#e9dfd3]/85 mt-2.5 px-1 leading-snug">
+              Khoa Hóa học (Nguồn: Facebook Khoa Hóa — ĐH Khoa học Tự nhiên)
+            </p>
+          </div>
+
+          <div class="glass-card p-2.5 overflow-hidden group">
+            <div class="relative aspect-square rounded-2xl overflow-hidden bg-[#1a2038]">
+              <img
+                src="images/ky-yeu-lhp.jpg"
+                alt="Ảnh kỷ yếu lớp K104H LHP tại trường THPT chuyên Lê Hồng Phong"
+                class="w-full h-full object-cover rounded-xl gallery-thumb transition-transform duration-700 group-hover:scale-105"
+                onclick="openLightbox(this)"
+                onerror="setPhotoFallback(this, 'Kỷ yếu K104H LHP', 'Chuyên Lê Hồng Phong')"
+              />
+            </div>
+            <p class="text-xs text-[#e9dfd3]/85 mt-2.5 px-1 leading-snug">
+              Ảnh kỷ yếu lớp K104H LHP tại trường THPT chuyên Lê Hồng Phong
+            </p>
+          </div>
+
+          <div class="glass-card p-2.5 overflow-hidden group">
+            <div class="relative aspect-square rounded-2xl overflow-hidden bg-[#1a2038]">
+              <img
+                src="images/xuan-at-ty.jpg"
+                alt="Lớp K104H LHP sau buổi biểu diễn văn nghệ Giai điệu tuổi hồng (Xuân Ất Tỵ)"
+                class="w-full h-full object-cover rounded-xl gallery-thumb transition-transform duration-700 group-hover:scale-105"
+                onclick="openLightbox(this)"
+                onerror="setPhotoFallback(this, 'Xuân Ất Tỵ', 'K104H LHP')"
+              />
+            </div>
+            <p class="text-xs text-[#e9dfd3]/85 mt-2.5 px-1 leading-snug">
+              Lớp K104H LHP sau buổi biểu diễn văn nghệ Giai điệu tuổi hồng (Xuân Ất Tỵ)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DỰ ÁN -->
+    <section id="du-an" class="scroll-mt-28 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+        <div class="space-y-2 max-w-2xl">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e8b5c2] font-medium">02 • Dự án &amp; Bài tập</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-[#fffaf4]">
+            Tổng hợp <span class="italic font-medium text-[#e8b5c2]">6 bài tập</span> thực hành
+          </h2>
+          <p class="text-sm sm:text-base text-[#ebe1d6]/80 leading-relaxed pt-1">
+            Tổng hợp 6 bài tập thực hành từ môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo.
+          </p>
+        </div>
+
+        <!-- Hu Tao interactive emote -->
+        <div class="emote-stage self-start md:self-auto" data-char="hutao">
+          <div class="speech-bubble px-3.5 py-1.5 text-xs font-medium mb-2 whitespace-nowrap">
+            Cùng xem 6 dự án nào!
+          </div>
+          <div class="emote-aura hutao"></div>
+          <img
+            src="images/hutao.png"
+            class="emote-img emote-hutao"
+            alt="Hu Tao"
+            onerror="setEmoteFallback(this, 'Hu Tao', '#e8b5c2')"
+          />
+          <div class="emote-shadow"></div>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Dự án nổi bật: Video Nhóm 34 -->
+      <div id="du-an-noi-bat" class="pt-10 space-y-6 reveal visible">
+        <div class="text-center space-y-2">
+          <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#f2c997] font-medium">
+            <span class="w-6 h-[1px] bg-[#f2c997]/60"></span>
+            Nhóm 34 • VNU1001 QHT9
+            <span class="w-6 h-[1px] bg-[#f2c997]/60"></span>
+          </span>
+          <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-[#fffaf4] tracking-tight">
+            Dự án <span class="italic font-medium text-[#f2c997]">nổi bật</span>
+          </h2>
+          <p class="text-sm sm:text-base text-[#ebe1d6]/80 max-w-2xl mx-auto leading-relaxed">
+            Video thuyết trình ứng dụng công nghệ số và trí tuệ nhân tạo trong Khoa học tự nhiên và Kỹ thuật – Công nghệ.
+          </p>
+        </div>
+
+        <div class="glass-card p-5 sm:p-7 space-y-5 relative overflow-hidden">
+          <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#e8b5c2]/15 blur-3xl"></div>
+
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#fff8f0]/12 pb-4">
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 -mt-3 sm:-mt-4">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-[#f2c997]/15 text-[#f2c997] border border-[#f2c997]/30">
+                  Video nhóm
+                </span>
+              </div>
+              <h3 class="font-serif text-[1.05rem] sm:text-[1.2rem] font-semibold text-[#fffaf4] leading-snug whitespace-nowrap overflow-hidden text-ellipsis">
+                Ứng dụng công nghệ số &amp; AI trong Khoa học tự nhiên và Kỹ thuật – Công nghệ
+              </h3>
+            </div>
+
+            <a
+              href="https://www.youtube.com/watch?v=1knNUGvWUkI"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#f2c997] hover:bg-[#f7d8b0] text-[#12162b] font-medium text-xs sm:text-sm shrink-0 transition-colors"
+            >
+              <i class="fa-brands fa-youtube"></i> Mở trên YouTube
+            </a>
+          </div>
+
+          <div class="relative z-10 aspect-video w-full overflow-hidden rounded-2xl border border-[#fff8f0]/15 bg-[#0e1324] shadow-2xl">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/1knNUGvWUkI?rel=0&amp;modestbranding=1"
+              title="Ứng dụng công nghệ số và AI trong Khoa học tự nhiên và Kỹ thuật - Công nghệ | Nhóm 34 QHT9 - VNU1001"
+              class="h-full w-full"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs text-[#e9dfd3]/85">
+            <div class="p-3.5 rounded-xl bg-[#fff8f0]/[0.04] border border-[#fff8f0]/10">
+              <p class="font-semibold text-[#f2c997] mb-1">00:00 – 01:46 • Dẫn nhập Hóa sinh</p>
+              <p class="leading-relaxed">Tình huống sinh viên năm nhất KHTN &amp; phản ứng chuyển hóa rượu (ADH / ALDH2).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#fff8f0]/[0.04] border border-[#fff8f0]/10">
+              <p class="font-semibold text-[#a8c5f0] mb-1">02:14 – 06:22 • Bộ 3 công cụ AI</p>
+              <p class="leading-relaxed">NotebookLM (ghi chú/trích dẫn), AlphaFold DB (cấu trúc 3D ALDH2) và Claude.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#fff8f0]/[0.04] border border-[#fff8f0]/10">
+              <p class="font-semibold text-[#e8b5c2] mb-1">06:23 – 07:01 • Liêm chính học thuật</p>
+              <p class="leading-relaxed">Cảnh báo bịa trích dẫn &amp; 3 nguyên tắc vàng khi sử dụng AI.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TỔNG KẾT -->
+    <section id="tong-ket" class="scroll-mt-28 reveal">
+      <div class="glass-card p-8 sm:p-12 relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-[#f2c997]/10 blur-3xl"></div>
+
+        <div class="relative z-10 space-y-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-2">
+              <p class="text-xs uppercase tracking-[0.22em] text-[#f2c997] font-medium">03 • Tổng kết hành trình</p>
+              <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-[#fffaf4]">
+                Một trang nhật ký <span class="italic font-medium text-[#f2c997]">nhỏ</span>
+              </h2>
+            </div>
+
+            <!-- Zhongli interactive emote -->
+            <div class="emote-stage self-start md:self-auto" data-char="zhongli">
+              <div class="speech-bubble px-3.5 py-1.5 text-xs font-medium mb-2 whitespace-nowrap">
+                Hành trình đã khép lại trọn vẹn.
+              </div>
+              <div class="emote-aura zhongli"></div>
+              <img
+                src="images/zhongli.png"
+                class="emote-img emote-zhongli"
+                alt="Zhongli"
+                onerror="setEmoteFallback(this, 'Zhongli', '#f2c997')"
+              />
+              <div class="emote-shadow"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="p-6 rounded-2xl bg-[#fff8f0]/[0.045] border border-[#f2c997]/20 space-y-2.5">
+              <p class="text-xs uppercase tracking-[0.14em] text-[#f2c997] font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-feather-pointed"></i> Trải nghiệm &amp; Cảm nhận
+              </p>
+              <p class="text-sm text-[#ebe1d6]/85 leading-relaxed">
+                Quá trình xây dựng portfolio cá nhân cùng sự hỗ trợ đắc lực từ AI giúp mình gom nhặt từng bài tập nhỏ thành một hành trình liền mạch, trực quan và đáng nhớ trong năm đầu đại học.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-[#fff8f0]/[0.045] border border-[#e8b5c2]/20 space-y-2.5">
+              <p class="text-xs uppercase tracking-[0.14em] text-[#e8b5c2] font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-lightbulb"></i> Kiến thức &amp; Kỹ năng
+              </p>
+              <p class="text-sm text-[#ebe1d6]/85 leading-relaxed">
+                Tư duy tổ chức dữ liệu khoa học, tìm kiếm &amp; đánh giá thông tin học thuật, kỹ năng viết Prompt hiệu quả, làm việc nhóm trực tuyến, sáng tạo nội dung số với AI và ý thức giữ gìn liêm chính học thuật.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-[#fff8f0]/[0.045] border border-[#a8c5f0]/20 space-y-2.5">
+              <p class="text-xs uppercase tracking-[0.14em] text-[#a8c5f0] font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-star"></i> Tâm đắc &amp; Thách thức
+              </p>
+              <p class="text-sm text-[#ebe1d6]/85 leading-relaxed">
+                Tâm đắc nhất khi biến một trang tổng hợp khô khan thành không gian mang đậm dấu ấn cá nhân thơ mộng; thách thức lớn nhất là căn chỉnh bố cục, chọn lọc quy trình rõ ràng cho từng bài tập và cân bằng giữa thẩm mỹ với tính học thuật.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-3">
+            <span class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#fff8f0]/[0.08] text-[#fffaf4] border border-[#fff8f0]/15 text-sm select-all">
+              <i class="fa-regular fa-envelope text-[#f2c997]"></i> 26001033@hus.edu.vn
+            </span>
+            <span class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#fff8f0]/[0.08] text-[#fffaf4] border border-[#fff8f0]/15 text-sm select-all">
+              <i class="fa-solid fa-phone text-[#e8b5c2]"></i> 0392999208
+            </span>
+            <a href="#gioi-thieu" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#f2c997] hover:bg-[#f7d8b0] text-[#12162b] font-medium text-sm transition-all duration-300 shadow-lg shadow-[#f2c997]/15 hover:-translate-y-0.5">
+              <i class="fa-solid fa-arrow-up"></i> Về đầu trang
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project detail modal -->
+  <div id="project-modal" onclick="if(event.target === this) closeProjectDetail()">
+    <div class="glass-card max-w-2xl w-full p-6 sm:p-7 space-y-4">
+      <div class="flex items-start justify-between gap-4 border-b border-[#fff8f0]/12 pb-3">
+        <div class="space-y-1">
+          <span id="pm-badge" class="inline-block px-3 py-0.5 rounded-full text-xs font-semibold bg-[#f2c997]/15 text-[#f2c997] border border-[#f2c997]/30"></span>
+          <h3 id="pm-title" class="font-serif text-2xl font-semibold text-[#fffaf4]"></h3>
+          <p id="pm-sub" class="text-xs italic text-[#e8b5c2]"></p>
+        </div>
+        <button type="button" onclick="closeProjectDetail()" aria-label="Đóng chi tiết" class="w-9 h-9 shrink-0 rounded-full bg-[#fff8f0]/10 hover:bg-[#fff8f0]/20 text-[#fffaf4] text-lg">&times;</button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#e5dacd]/80">
+        <span>Tệp báo cáo: <strong id="pm-pdf-meta" class="text-[#fce1bf]"></strong></span>
+        <button id="pm-open-pdf-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#f2c997] text-[#12162b] font-semibold">
+          <i class="fa-regular fa-file-pdf mr-1"></i>Xem PDF
+        </button>
+      </div>
+      <div class="space-y-2.5 text-sm text-[#f5efe7]/90">
+        <div><strong class="text-[#f2c997]">Mục tiêu:</strong> <span id="pm-goal"></span></div>
+        <div><strong class="text-[#a8c5f0]">Quá trình thực hiện:</strong> <span id="pm-process"></span></div>
+        <div><strong class="text-[#e8b5c2]">Sản phẩm:</strong> <span id="pm-product"></span></div>
+      </div>
+      <div id="pm-chips" class="space-y-2 pt-2 border-t border-[#fff8f0]/10 text-xs text-[#e9dfd3]"></div>
+    </div>
+  </div>
+
+  <!-- Integrated PDF Reader modal -->
+  <div id="pdf-reader-modal" onclick="if(event.target === this) closePdfReader()">
+    <div class="glass-card max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-[#fff8f0]/12">
+        <div class="min-w-0">
+          <p id="pdf-doc-badge" class="text-[11px] uppercase tracking-wider text-[#f2c997] font-semibold"></p>
+          <h3 id="pdf-doc-title" class="font-serif text-lg sm:text-xl font-semibold text-[#fffaf4] truncate"></h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="closePdfReader()" aria-label="Đóng trình xem PDF" class="w-9 h-9 rounded-full bg-[#fff8f0]/10 hover:bg-[#fff8f0]/20 text-[#fffaf4] text-lg">&times;</button>
+        </div>
+      </div>
+
+      <div id="pdf-status-bar" class="px-5 py-2.5 text-xs bg-[#f2c997]/10 border-b border-[#fff8f0]/10 text-[#fce1bf] flex flex-wrap items-center justify-between gap-2">
+        <span id="pdf-status-text">Đang kiểm tra tệp PDF...</span>
+        <span id="pdf-meta-text" class="text-[#e9dfd3]/80"></span>
+      </div>
+
+      <!-- Live PDF iframe container (for real local or hosted PDFs) -->
+      <div id="pdf-live-frame-wrap" class="hidden flex-1 min-h-[60vh] bg-[#0e1324]">
+        <iframe id="pdf-live-frame" title="Trình xem PDF" class="w-full h-[65vh] border-0"></iframe>
+      </div>
+
+      <!-- Fallback preview content when no PDF file is found alongside HTML -->
+      <div id="pdf-fallback-view" class="flex-1 overflow-y-auto p-5 space-y-5 max-h-[68vh]">
+        <div class="p-4 rounded-2xl bg-[#fff8f0]/[0.04] border border-[#fff8f0]/10 space-y-2">
+          <p class="text-[11px] uppercase tracking-wider text-[#f2c997] font-semibold">Tóm tắt báo cáo</p>
+          <p id="pdf-summary" class="text-sm text-[#f5efe7]/90 leading-relaxed"></p>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-[11px] uppercase tracking-wider text-[#a8c5f0] font-semibold">Điểm nổi bật</p>
+          <ul id="pdf-highlights" class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-[#e9dfd3]/85"></ul>
+        </div>
+
+        <div id="pdf-tables" class="space-y-4"></div>
+
+        <div class="space-y-2">
+          <p class="text-[11px] uppercase tracking-wider text-[#e8b5c2] font-semibold">Mục lục &amp; nội dung từng trang</p>
+          <div id="pdf-pages-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox modal -->
+  <div id="lightbox" onclick="if(event.target === this) closeLightbox()">
+    <button id="lightbox-close" type="button" onclick="closeLightbox()" aria-label="Đóng ảnh">&times;</button>
+    <div id="lightbox-box">
+      <img id="lightbox-img" src="" alt="Xem ảnh phóng to" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    // Interactive emote boing feedback + reveal observer + active pill nav
+    document.querySelectorAll('.emote-stage').forEach((stage) => {
+      stage.addEventListener('click', () => {
+        stage.classList.remove('boing');
+        void stage.offsetWidth;
+        stage.classList.add('boing');
+      });
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    const navLinks = Array.from(document.querySelectorAll('.nav-link[data-section]'));
+    const sections = navLinks
+      .map((link) => document.getElementById(link.dataset.section))
+      .filter(Boolean);
+
+    function syncActiveNav() {
+      const scrollPos = window.scrollY + 180;
+      let activeId = sections[0]?.id || 'gioi-thieu';
+      sections.forEach((sec) => {
+        if (sec.offsetTop <= scrollPos) activeId = sec.id;
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.dataset.section === activeId);
+      });
+    }
+    window.addEventListener('scroll', syncActiveNav, { passive: true });
+    syncActiveNav();
+
+    // Ambient twilight particles on canvas
+    (function initNatureCanvas() {
+      const canvas = document.getElementById('nature-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+      const motes = Array.from({ length: 28 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1 + Math.random() * 2.2,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -0.15 - Math.random() * 0.28,
+        alpha: 0.2 + Math.random() * 0.45,
+      }));
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        motes.forEach((m) => {
+          m.x += m.vx;
+          m.y += m.vy;
+          if (m.y < -10) {
+            m.y = h + 10;
+            m.x = Math.random() * w;
+          }
+          if (m.x < -10) m.x = w + 10;
+          if (m.x > w + 10) m.x = -10;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(242, 201, 151, ${m.alpha})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    // 4. Projects data, 6 embedded PDF reports + slide PDF, rendering & modals
+    const PROJECTS_DATA = [
+      {
+        badge: '01 • Bài tập 1 – Bài 1',
+        icon: 'fa-regular fa-folder-open',
+        badgeCls: 'bg-[#f2c997]/15 text-[#f2c997] border-[#f2c997]/25',
+        iconCls: 'text-[#f2c997]/80',
+        title: 'Máy tính và các thiết bị ngoại vi',
+        subtitle: '1.4: Thao tác cơ bản với tệp tin và thư mục',
+        pdfFile: 'BT1-Bai01.pdf',
+        pdfCandidates: ['BT1-Bai01.pdf', 'BT1-Bai01_2.pdf', 'pdf/BT1-Bai01.pdf'],
+        pages: 6,
+        goal: 'Thực hành thao tác cơ bản với tệp tin và thư mục trên Windows (tạo, đổi tên, sao chép, di chuyển, xóa, khôi phục).',
+        process: 'Dùng File Explorer tạo thư mục ThucHanh_Nguyễn Quang Huy ở ổ Data (D:), tạo tệp văn bản GhiChu.txt, đổi tên thành GhiChuQuanTrong.txt, tạo thư mục con TaiLieu, thực hiện Copy/Paste, Cut/Paste với DiChuyen.txt, xóa thường, xóa vĩnh viễn và khôi phục từ Recycle Bin; chụp màn hình 6 trang minh chứng.',
+        product: 'File PDF báo cáo thao tác trên Windows.',
+        links: [
+          { type: 'pdf', label: 'PDF', target: { projIdx: 0, pageIdx: 0 }, note: 'File PDF báo cáo thao tác tệp và thư mục.' }
+        ],
+        pdfReport: {
+          meta: 'Sinh viên: Nguyễn Quang Huy (26001033) • K71 Tài năng Hóa học • Hệ điều hành: Windows (File Explorer)',
+          summary: 'Minh chứng 12 bước thao tác cơ bản trên ổ Data (D:): tạo thư mục ThucHanh_Nguyễn Quang Huy, tạo GhiChu.txt, đổi tên GhiChuQuanTrong.txt, tạo TaiLieu, Copy/Paste, Cut/Paste DiChuyen.txt, Delete, Shift+Delete và Restore từ Recycle Bin.',
+          highlights: [
+            'Thư mục gốc: Data (D:) > ThucHanh_Nguyễn Quang Huy',
+            'Tệp & thư mục con: GhiChu.txt → GhiChuQuanTrong.txt, TaiLieu, DiChuyen.txt',
+            'Kiểm chứng đầy đủ 3 chế độ: sao chép giữ bản gốc, di chuyển xóa bản gốc, xóa vĩnh viễn & khôi phục'
+          ],
+          tables: [
+            {
+              caption: 'Bảng tóm tắt quy trình 6 trang minh chứng trong BT1-Bai01.pdf',
+              headers: ['Trang', 'Nhóm thao tác', 'Đối tượng thực hiện', 'Kết quả xác nhận'],
+              rows: [
+                ['Trang 1', 'Mở File Explorer & tạo thư mục', 'Data (D:) > ThucHanh_Nguyễn Quang Huy', 'Tạo thư mục gốc thành công'],
+                ['Trang 2', 'Tạo tệp & đổi tên', 'GhiChu.txt → GhiChuQuanTrong.txt', 'Cập nhật tên & hiển thị trên thanh địa chỉ'],
+                ['Trang 3', 'Tạo thư mục con & Copy', 'TaiLieu; Copy (Ctrl+C) GhiChuQuanTrong.txt', 'Sẵn sàng dán bản sao'],
+                ['Trang 4', 'Paste bản sao', 'TaiLieu\\GhiChuQuanTrong.txt', 'Bản sao xuất hiện trong TaiLieu'],
+                ['Trang 5', 'Cut & Paste di chuyển', 'DiChuyen.txt → TaiLieu', 'Tệp gốc rời vị trí cũ sang TaiLieu'],
+                ['Trang 6', 'Delete, Shift+Delete & Restore', 'GhiChuQuanTrong.txt & DiChuyen.txt', 'Xác nhận hộp thoại xóa vĩnh viễn & khôi phục']
+              ]
+            }
+          ],
+          pagesContent: [
+            { page: 1, title: 'Trang 1 — Truy cập ổ Data (D:) & tạo thư mục gốc', text: 'Mở File Explorer (Windows + E), truy cập This PC > Data (D:), tạo thư mục ThucHanh_Nguyễn Quang Huy và mở thư mục.' },
+            { page: 2, title: 'Trang 2 — Tạo GhiChu.txt & đổi tên', text: 'Tạo tệp văn bản GhiChu.txt (0 KB), đổi tên thành GhiChuQuanTrong.txt và chuẩn bị thao tác Delete.' },
+            { page: 3, title: 'Trang 3 — Tạo thư mục con TaiLieu & Copy', text: 'Tạo thư mục con TaiLieu bên trong ThucHanh_Nguyễn Quang Huy; thực hiện Copy (Ctrl+C) tệp GhiChuQuanTrong.txt.' },
+            { page: 4, title: 'Trang 4 — Paste bản sao vào TaiLieu', text: 'Dán (Ctrl+V) bản sao GhiChuQuanTrong.txt vào thư mục TaiLieu, xác nhận tệp tồn tại ở cả hai nơi.' },
+            { page: 5, title: 'Trang 5 — Di chuyển DiChuyen.txt bằng Cut & Paste', text: 'Tạo DiChuyen.txt tại thư mục gốc, dùng Cut (Ctrl+X) và Paste vào TaiLieu để chuyển hẳn tệp.' },
+            { page: 6, title: 'Trang 6 — Xóa thường, xóa vĩnh viễn & khôi phục', text: 'Chuyển tệp vào Recycle Bin (Delete), thử nghiệm xóa vĩnh viễn (Shift + Delete với hộp thoại xác nhận) và khôi phục từ Recycle Bin (Restore).' }
+          ]
+        }
+      },
+      {
+        badge: '02 • Bài tập 2 – Bài 2',
+        icon: 'fa-solid fa-magnifying-glass',
+        badgeCls: 'bg-[#a8c5f0]/15 text-[#c3d9fa] border-[#a8c5f0]/25',
+        iconCls: 'text-[#a8c5f0]/80',
+        title: 'Khai thác dữ liệu và thông tin',
+        subtitle: '2.4: Đánh giá & xếp hạng tài liệu',
+        pdfFile: 'BT2-Bai02.pdf',
+        pdfCandidates: ['BT2-Bai02.pdf', 'BT2-Bai02_2.pdf', 'pdf/BT2-Bai02.pdf'],
+        pages: 4,
+        goal: 'Tìm kiếm, đánh giá độ tin cậy và xếp hạng 12 tài liệu về "Xúc tác hữu cơ trong tổng hợp bất đối xứng" theo thang 15 điểm.',
+        process: 'Tìm 12 tài liệu từ 4 nhóm nguồn (cơ sở dữ liệu học thuật, tạp chí chuyên ngành, sách, nguồn mở); chấm điểm theo 5 tiêu chí (tác giả, cơ quan xuất bản, phương pháp, trích dẫn, tính cập nhật; tối đa 15 điểm); xếp hạng, phân tích ưu nhược điểm từng loại nguồn và lập danh mục tham khảo theo chuẩn Harvard.',
+        product: 'File PDF báo cáo và thư mục ảnh minh chứng.',
+        links: [
+          { type: 'pdf', label: 'PDF', target: { projIdx: 1, pageIdx: 0 }, note: 'File PDF báo cáo đánh giá & xếp hạng 12 tài liệu.' }
+        ],
+        pdfReport: {
+          meta: 'Sinh viên: Nguyễn Quang Huy (26001033) • Chủ đề: Xúc tác hữu cơ trong tổng hợp bất đối xứng • Chuẩn trích dẫn: Harvard',
+          summary: 'Đánh giá 12 tài liệu thuộc 4 nhóm nguồn (A, B, C, D) theo thang 15 điểm. Hai công trình khởi nguồn năm 2000 (List et al.; Ahrendt et al.) đồng hạng 1 (13/15), tài liệu Nobel 2021 đạt 12/15, các nguồn web không bình duyệt xếp cuối (7/15).',
+          highlights: [
+            'Phạm vi: enamine (proline), iminium (imidazolidinone), diarylprolinol silyl ether, tổng quan 2021–2024',
+            'Tiêu chí xử lý đồng hạng: Phương pháp → Tác giả → Cơ quan xuất bản',
+            'Kiểm chứng chéo Chem-Station qua DOI tới Jensen et al. (2012)'
+          ],
+          tables: [
+            {
+              caption: 'Bảng xếp hạng độ tin cậy 12 tài liệu (thang 15 điểm)',
+              headers: ['Hạng', 'Tài liệu', 'Nhóm', 'Tác giả', 'Cơ quan XB', 'PP', 'Trích dẫn', 'Cập nhật', 'Tổng'],
+              rows: [
+                ['1=', 'List et al. (2000)', 'A', '3', '3', '3', '3', '1', '13/15'],
+                ['1=', 'Ahrendt et al. (2000)', 'A', '3', '3', '3', '3', '1', '13/15'],
+                ['3', 'Han et al. (2021)', 'B', '2', '3', '3', '2', '2', '12/15'],
+                ['4', 'Nobel Committee (2021)', 'D', '3', '3', '2', '2', '2', '12/15'],
+                ['5=', 'Jensen et al. (2012)', 'B', '3', '3', '2', '2', '1', '11/15'],
+                ['5=', 'MacMillan (2008)', 'B', '3', '3', '2', '2', '1', '11/15'],
+                ['5=', 'Berkessel & Gröger (2005)', 'C', '3', '3', '2', '2', '1', '11/15'],
+                ['8', 'Garg et al. (2024)', 'A', '3', '2', '2', '1', '3', '11/15'],
+                ['9', 'Reyes et al. (2023)', 'A', '2', '2', '2', '1', '3', '10/15'],
+                ['10', 'MilliporeSigma (n.d.)', 'D', '1', '2', '2', '1', '1', '7/15'],
+                ['11', 'SK (2015) - Chem-Station', 'D', '1', '1', '2', '1', '2', '7/15'],
+                ['12', 'Stanchak (2021) - ACS Axial', 'D', '1', '2', '1', '1', '2', '7/15']
+              ]
+            }
+          ],
+          pagesContent: [
+            { page: 1, title: 'Trang 1 — Mở đầu, quá trình tìm kiếm & 4 nhóm nguồn', text: 'Giới thiệu organocatalysis (Nobel 2021), phạm vi nghiên cứu và chiến lược truy xuất từ nhóm A (CSDL), B (Tạp chí), C (Sách) đến D (Nguồn mở).' },
+            { page: 2, title: 'Trang 2 — Thang chấm 5 tiêu chí & bảng xếp hạng', text: 'Quy tắc chấm điểm (1–3 mỗi tiêu chí), xử lý đồng hạng và bảng xếp hạng đầy đủ 12 tài liệu (List et al. & Ahrendt et al. dẫn đầu với 13/15).' },
+            { page: 3, title: 'Trang 3 — Phân tích ưu/nhược điểm & danh mục Harvard (A–MacMillan)', text: 'So sánh giá trị thực nghiệm của bài gốc với độ bao quát của tổng quan (Han et al., 2021), kiểm chứng chéo và phần đầu danh mục Harvard.' },
+            { page: 4, title: 'Trang 4 — Kết luận & danh mục Harvard (Nobel–Stanchak)', text: 'Kết hợp đa nguồn để bù đắp điểm cập nhật thấp của bài báo gốc; hoàn tất danh mục tài liệu tham khảo chuẩn Harvard.' }
+          ]
+        }
+      },
+      {
+        badge: '03 • Bài tập 2 – Bài 3',
+        icon: 'fa-solid fa-wand-magic-sparkles',
+        badgeCls: 'bg-[#e8b5c2]/15 text-[#f7d8e0] border-[#e8b5c2]/25',
+        iconCls: 'text-[#e8b5c2]/80',
+        title: 'Tổng quan về trí tuệ nhân tạo',
+        subtitle: '3.4: Viết prompt hiệu quả với ChatGPT',
+        pdfFile: 'BT2-Bai03.pdf',
+        pdfCandidates: ['BT2-Bai03.pdf', 'BT2-Bai03_2.pdf', 'pdf/BT2-Bai03.pdf'],
+        pages: 4,
+        goal: 'Thực hành viết prompt hiệu quả với ChatGPT cho 3 tác vụ: tóm tắt bài báo Nickel-catalyzed C-C coupling, giải thích khái niệm lượng tử, tạo bộ câu hỏi ôn tập hóa lượng tử.',
+        process: 'Xây dựng thang 3 mức prompt (Cơ bản, Cải tiến, Nâng cao) cho từng tác vụ; thử nghiệm 3/9 phiên bản trên ChatGPT miễn phí, đối chiếu theo 4 tiêu chí, chụp 13 hình minh chứng, phân tích lỗi ảo giác (như hình xúc tác Pd thay vì Ni) và rút ra khung prompt 6 thành phần.',
+        product: 'File PDF báo cáo kèm ảnh chụp màn hình.',
+        links: [
+          { type: 'pdf', label: 'PDF', target: { projIdx: 2, pageIdx: 0 }, note: 'File PDF báo cáo thực hành Prompt Engineering.' }
+        ],
+        pdfReport: {
+          meta: 'Sinh viên: Nguyễn Quang Huy (26001033) • Công cụ: ChatGPT (bản miễn phí) • Ngày lập: 07/11/2026',
+          summary: 'Thực hành Prompt Engineering cho 3 tác vụ Hóa học: (1) Tóm tắt bài báo Nature Communications (2022, 13, 6861); (2) Giải thích khái niệm lượng tử; (3) Tạo 10 câu hỏi ôn tập hóa lượng tử. Phát hiện và ghi nhận lỗi hình ảnh Pd lẫn vào bài xúc tác Ni.',
+          highlights: [
+            'Khung prompt gợi ý: [Vai trò] + [Đối tượng, mục đích] + [Nhiệm vụ cụ thể] + [Nguồn, ràng buộc bám nguồn] + [Cấu trúc, độ dài] + [Cách kiểm tra, số liệu]',
+            'Tác vụ 3 (Mức 3) có 8/10 câu ở mức Khó/Rất khó và thiếu đáp án',
+            'Còn 6/9 ô prompt cải tiến/nâng cao cần chạy bổ sung đối chứng'
+          ],
+          tables: [
+            {
+              caption: 'Đánh giá nhanh 3 phiên bản prompt đã thử theo 4 tiêu chí',
+              headers: ['Prompt đã thử', 'Bám nguồn & chính xác', 'Cấu trúc & đầy đủ', 'Phù hợp đối tượng', 'Dùng được ngay'],
+              rows: [
+                ['Tác vụ 1 – Mức 1 (Tóm tắt bài báo)', 'Khá (số liệu 91%, ee 97% nhưng ảnh mục 4 ghi Pd)', 'Tốt (4 mục, bảng, DOI)', 'Khá (chưa nêu đối tượng)', 'Khá (còn thiếu số ở 1 dòng)'],
+                ['Tác vụ 2 – Mức 1 (Giải thích lượng tử)', 'Không áp dụng nguồn trích', 'Khá (nhiều mục, dàn trải)', 'Tốt (gắn Hóa học)', 'Khá (hình cắt khó hiểu)'],
+                ['Tác vụ 3 – Mức 3 (10 câu hỏi giáo sư)', 'Khá (câu 4, 10 mở rộng ngoài giáo trình)', 'Tốt (4 nhóm, công thức)', 'Khá (8/10 câu Khó/Rất khó)', 'Cần cải thiện (thiếu đáp án)']
+              ]
+            }
+          ],
+          pagesContent: [
+            { page: 1, title: 'Trang 1 — Tổng quan, 3 tác vụ & thang prompt Tác vụ 1', text: 'Quy trình 4 bước đánh giá theo 4 tiêu chí và bảng so sánh 3 mức prompt tóm tắt bài báo ghép đôi C-C xúc tác nickel.' },
+            { page: 2, title: 'Trang 2 — Thang prompt Tác vụ 2, Tác vụ 3 & bảng so sánh 4 tiêu chí', text: 'Chi tiết prompt giải thích lượng tử, tạo câu hỏi ôn tập hóa lượng tử và bảng đánh giá định tính 3 phiên bản đã thử.' },
+            { page: 3, title: 'Trang 3 — Ảnh chụp màn hình các bước thực hiện (Hình 1–13)', text: 'Minh chứng trực quan giao diện ChatGPT cho Tác vụ 1 (Hình 1–4), Tác vụ 2 (Hình 5–7) và Tác vụ 3 (Hình 8–13).' },
+            { page: 4, title: 'Trang 4 — Phân tích nguyên nhân, 8 nguyên tắc & hạn chế', text: 'Phân tích vì sao prompt có ràng buộc tốt hơn, khung prompt gợi ý, 8 nguyên tắc viết prompt và kế hoạch chạy bổ sung 6/9 ô.' }
+          ]
+        }
+      },
+      {
+        badge: '04 • Bài tập 3 – Bài 4',
+        icon: 'fa-solid fa-people-group',
+        badgeCls: 'bg-[#b4e0c8]/15 text-[#c7eed8] border-[#b4e0c8]/25',
+        iconCls: 'text-[#b4e0c8]/80',
+        title: 'Giao tiếp và hợp tác trong môi trường số',
+        subtitle: '4.4: Điều phối Nhóm 34 (Trello, Word, Drive, Zoom)',
+        pdfFile: 'BT3-Bai04.pdf',
+        pdfCandidates: ['BT3-Bai04.pdf', 'BT3-Bai04_2.pdf', 'pdf/BT3-Bai04.pdf'],
+        pages: 5,
+        goal: 'Điều phối Nhóm 34 (VNU1001 QHT9, 5 thành viên) bằng Trello, Microsoft Word, Google Drive và Zoom cho dự án video 5–7 phút (mục tiêu 6:00–6:30).',
+        process: 'Thực hiện 15 thao tác quản lý từ 12/11 đến 14/11/2026, chia khung thời lượng video 6:00, đạt 40% checklist Trello, thiết lập thư mục Drive 2 cấp và xử lý 4 thách thức (vắng họp, trùng tên 2 bạn Nguyễn Quang Huy, nhầm bản tệp, bao phủ tài khoản).',
+        product: 'File PDF báo cáo cá nhân và thư mục ảnh minh chứng.',
+        links: [
+          { type: 'pdf', label: 'PDF', target: { projIdx: 3, pageIdx: 0 }, note: 'File PDF báo cáo điều phối Nhóm 34.' },
+          { type: 'link', label: 'Link ảnh', url: 'https://drive.google.com/drive/folders/1G88w1U0XN8gP4urzYfumtGuj5d1tC3kQ?usp=sharing', note: 'Thư mục Google Drive chứa 10 ảnh minh chứng Bài 4.' }
+        ],
+        pdfReport: {
+          meta: 'Nhóm trưởng: Nguyễn Quang Huy (26001033@hus.edu.vn) • VNU1001 QHT9 – Nhóm 34 • Hạn nộp: 17:00 ngày 07/12/2026',
+          summary: 'Báo cáo điều phối 5 thành viên bằng Trello, Word, Drive và Zoom. Đã hoàn thành 15 thao tác trong tuần đầu (12–14/11), đạt 40% tiến độ checklist, gắn MSV để phân biệt hai thành viên cùng tên Nguyễn Quang Huy.',
+          highlights: [
+            'Thành viên: 26001033 (Nhóm trưởng), 26002718, 26001205, 26001035, 26002719',
+            'Cấu trúc Drive: thư mục gốc chung + Noi_dung/Họ-tên_MSV + hậu tố Ban-chinh / Goc',
+            '4 thách thức: vắng họp Zoom (13/11), trùng tên, nhầm phiên bản tệp, chưa đủ 5 tài khoản Trello'
+          ],
+          tables: [
+            {
+              caption: 'Khung thời lượng video 6:00 trong bảng phân công Nhóm 34',
+              headers: ['Phần nội dung', 'Phụ trách', 'Thời lượng', 'Mốc thời gian'],
+              rows: [
+                ['Mở đầu: giới thiệu nhóm, lĩnh vực & vai trò AI', 'Thành viên 1 (Nguyễn Thu Huyền)', '0:30', '0:00–0:30'],
+                ['Ứng dụng 1: giới thiệu & minh họa cách dùng', 'Thành viên 1 (Nguyễn Thu Huyền)', '1:00', '0:30–1:30'],
+                ['Ứng dụng 2: giới thiệu & minh họa cách dùng', 'Thành viên 2 (Phan Thị Huyền)', '1:30', '1:30–3:00'],
+                ['Ứng dụng 3: giới thiệu & minh họa cách dùng', 'Thành viên 3 (Nguyễn Minh Hùng)', '1:30', '3:00–4:30'],
+                ['Phân tích lợi ích và thách thức', 'Thành viên 4', '0:45', '4:30–5:15'],
+                ['Kết luận, đề xuất và lời cảm ơn', 'Thành viên 4', '0:45', '5:15–6:00']
+              ]
+            }
+          ],
+          pagesContent: [
+            { page: 1, title: 'Trang 1 — Bối cảnh Nhóm 34 & thiết lập công cụ', text: 'Vai trò nhóm trưởng, danh sách 5 thành viên, cấu hình thẻ Trello cột Today, tài liệu Word và cấu trúc thư mục Google Drive.' },
+            { page: 2, title: 'Trang 2 — Họp Zoom, khung video 6:00 & bảng 15 thao tác', text: 'Phân bổ 6:00 thời lượng video và tổng hợp 15 thao tác quản lý trên Trello, Drive, Zoom, Word từ 12/11 đến 14/11.' },
+            { page: 3, title: 'Trang 3 — Quản lý tiến độ (40%) & hiệu quả công cụ', text: 'Đánh giá ưu/nhược điểm từng công cụ phối hợp trong tuần đầu và duy trì cập nhật tối thiểu 3 lần/tuần.' },
+            { page: 4, title: 'Trang 4 — 4 thách thức, cách giải quyết & nhật ký 10 ảnh', text: 'Giải pháp cho vắng họp Zoom, trùng tên 26001033/26002719, hậu tố tệp và danh mục 10 ảnh minh chứng (Drive link).' },
+            { page: 5, title: 'Trang 5 — Kết luận & kế hoạch tiếp theo', text: 'Cam kết mời đủ thành viên Trello, thu hẹp quyền chia sẻ Drive và hoàn thiện video trước 17:00 ngày 07/12/2026.' }
+          ]
+        }
+      },
+      {
+        badge: '05 • Bài tập 2 – Bài 5',
+        icon: 'fa-solid fa-palette',
+        badgeCls: 'bg-[#d6c2f2]/15 text-[#e4d5fa] border-[#d6c2f2]/25',
+        iconCls: 'text-[#d6c2f2]/80',
+        title: 'Sáng tạo nội dung số',
+        subtitle: '5.4: Phối hợp 3 AI (đóng góp ~55%)',
+        pdfFile: 'BT2-Bai05.pdf',
+        pages: 5,
+        goal: 'Phối hợp 3 AI (Google Gemini, Felo AI, Canva AI) tạo bài thuyết trình 10 slide "Ứng dụng AI trong Khoa học tự nhiên và Công nghệ kỹ thuật" (5–7 phút).',
+        process: 'Dùng Gemini lập dàn ý & kịch bản, Felo AI tạo infographic minh họa, Canva AI thiết kế bộ slide từ PDF dàn ý; tự hiệu đính, rút gọn chữ, sửa chính tả & kiểm chứng để đạt đóng góp cá nhân ~55% vs AI ~45%.',
+        product: 'File PDF báo cáo, file PDF slide thuyết trình và thư mục ảnh minh chứng.',
+        links: [
+          { type: 'pdf', label: 'PDF', target: { projIdx: 4, pageIdx: 0 }, note: 'File PDF báo cáo thực hành phối hợp 3 AI.' },
+          { type: 'pdf', label: 'PDF Slide', target: { projIdx: 4, docKey: 'slides' }, note: 'File PDF slide thuyết trình 10 trang.' },
+          { type: 'link', label: 'Link ảnh', url: 'https://drive.google.com/drive/u/8/folders/1gXFJrplbInQnEp6X031WLFZqnTIddMUL', note: 'Thư mục Google Drive chứa ảnh minh chứng Bài 5.' }
+        ],
+        slideDeck: {
+          pdfFile: 'bai-thuyet-trinh-ung-dung-ai-trong-khoa-hoc-tu-nhien-va-cong-nghe-ki-thuat-BT2-Bai05.pdf',
+          pdfCandidates: [
+            'bai-thuyet-trinh-ung-dung-ai-trong-khoa-hoc-tu-nhien-va-cong-nghe-ki-thuat-BT2-Bai05.pdf',
+            'bai-thuyet-trinh-ung-dung-ai-trong-khoa-hoc-tu-nhien-va-cong-nghe-ki-thuat-BT2-Bai05_2.pdf',
+            'pdf/bai-thuyet-trinh-ung-dung-ai-trong-khoa-hoc-tu-nhien-va-cong-nghe-ki-thuat-BT2-Bai05.pdf'
+          ],
+          pages: 10,
+          meta: 'Bộ 10 slide thuyết trình • Chủ đề: Ứng dụng AI trong Khoa học tự nhiên và Công nghệ kỹ thuật • Thời lượng: 5–7 phút',
+          summary: 'Slide thuyết trình minh họa quy trình chuyển dịch khoa học, ứng dụng theo khối ngành, vai trò sinh viên/giảng viên, kiểm chứng an toàn và thông điệp kết luận.',
+          highlights: [
+            'Slide 1: Mở đầu & infographic ứng dụng AI thực tế trong đời sống',
+            'Slide 3–4: AI trong Khoa học tự nhiên & Kỹ thuật – Công nghệ',
+            'Slide 8–10: Kiểm chứng, an toàn dữ liệu & 3 năng lực cốt lõi'
+          ],
+          pagesContent: [
+            { page: 1, title: 'Slide 1 — Trang bìa & infographic AI trong đời sống', text: 'Giới thiệu chủ đề Ứng dụng AI trong Khoa học tự nhiên và Công nghệ kỹ thuật kèm infographic 5 nhóm ứng dụng.' },
+            { page: 2, title: 'Slide 2 — Chuyển dịch quy trình khoa học và kỹ thuật', text: 'Từ thực nghiệm thử-sai sang khoa học dữ liệu, mô hình lai, học máy/học sâu và mô phỏng.' },
+            { page: 3, title: 'Slide 3 — AI trong Khoa học tự nhiên', text: 'Hóa học & vật liệu, Vật lý & thiên văn, Sinh học, Toán học & Khoa học Trái Đất.' },
+            { page: 4, title: 'Slide 4 — AI trong Công nghệ kỹ thuật', text: 'Điện-điện tử & tự động hóa, Cơ khí & chế tạo, Hóa học/dược/môi trường, Công nghệ thông tin.' },
+            { page: 5, title: 'Slide 5 — Góc nhìn sinh viên và giảng viên', text: 'Hỗ trợ học tập, nghiên cứu, đổi mới đánh giá và giữ vững kiến thức nền.' },
+            { page: 6, title: 'Slide 6 — Dùng AI có chủ đích', text: 'Trực quan hóa khái niệm, hỗ trợ tổng quan tài liệu và đối chiếu nguồn gốc.' },
+            { page: 7, title: 'Slide 7 — Giảng viên định hình cách dùng AI', text: 'Thiết kế mô phỏng, đánh giá tư duy phản biện và chuẩn hóa kê khai AI.' },
+            { page: 8, title: 'Slide 8 — Kiểm chứng và an toàn', text: 'Minh bạch nguồn, không đưa dữ liệu chưa công bố lên công cụ công cộng.' },
+            { page: 9, title: 'Slide 9 — Ba năng lực cốt lõi', text: 'Hiểu đúng bài toán, làm chủ quy trình kiểm chứng, tuân thủ chuẩn mực đạo đức.' },
+            { page: 10, title: 'Slide 10 — Thông điệp kết luận', text: 'AI không thay thế nhà khoa học hay kỹ sư; nền tảng vững, kiểm chứng kỹ, minh bạch.' }
+          ]
+        },
+        pdfReport: {
+          meta: 'Sinh viên: Nguyễn Quang Huy (26001033) • Chuỗi công cụ: Gemini → Felo AI → Canva AI • Đóng góp cá nhân: ~55%',
+          summary: 'Xây dựng bộ 10 slide thuyết trình 5–7 phút qua quy trình 5 bước. Đánh giá rõ hạn chế từng công cụ (Gemini thiếu nguồn, Felo AI có chữ nhỏ bị méo/số liệu trang trí, Canva AI cần đầu vào rõ).',
+          highlights: [
+            'Tỷ trọng AI ước tính: 45,5% (dưới ngưỡng 50% theo yêu cầu đóng góp sáng tạo)',
+            'Danh mục 11 ảnh chụp màn hình (Hình 1–11) lưu trên Google Drive',
+            'Vấn đề đạo đức: minh bạch nguồn AI, không coi số liệu minh họa là số liệu thực'
+          ],
+          tables: [
+            {
+              caption: 'So sánh 3 công cụ AI trong dự án',
+              headers: ['Tiêu chí', 'Google Gemini', 'Felo AI', 'Canva AI'],
+              rows: [
+                ['Loại đầu ra', 'Dàn ý, bảng kịch bản', 'Ảnh infographic', 'Bộ 10 slide chỉnh sửa được'],
+                ['Điểm mạnh', 'Cấu trúc logic, mốc thời gian', 'Bố cục gọn, tiếng Việt đúng dấu', 'Bám PDF đầu vào, sửa trực tiếp'],
+                ['Hạn chế', 'Không dẫn nguồn, lẫn kĩ/kỹ', 'Chữ nhỏ méo, số trang trí 92%', 'Intro chung chung, chữ còn dày'],
+                ['Mức cần sửa', 'Nhiều', 'Ít (chọn cách dùng)', 'Vừa (rút gọn, sửa lỗi)']
+              ]
+            }
+          ],
+          pagesContent: [
+            { page: 1, title: 'Trang 1 — Giới thiệu dự án, vai trò 3 AI & quy trình 5 bước', text: 'Mục tiêu bài thuyết trình 10 slide, phân vai Gemini (văn bản), Felo AI (hình ảnh), Canva AI (thiết kế) và 5 bước thực hiện.' },
+            { page: 2, title: 'Trang 2 — Nhật ký prompt 3 công cụ & bảng đóng góp (phần 1)', text: 'Chi tiết prompt lập dàn ý, kịch bản 5–7 phút, infographic đời sống, intro 5 trang và bộ 10 slide chính.' },
+            { page: 3, title: 'Trang 3 — Bảng đóng góp cá nhân & so sánh 3 công cụ', text: 'Tính toán tỷ trọng đóng góp cá nhân ~55% và đối chiếu điểm mạnh, hạn chế của Gemini, Felo AI, Canva AI.' },
+            { page: 4, title: 'Trang 4 — Vai trò AI, đạo đức & danh mục 11 ảnh minh chứng', text: 'Chuyển dịch từ người sản xuất sang đạo diễn/biên tập, lưu ý đạo đức và bảng mô tả Hình 1–11.' },
+            { page: 5, title: 'Trang 5 — Kết luận & liên kết thư mục minh chứng', text: 'Tổng kết bài học về đầu vào cụ thể và đường dẫn Google Drive chứa toàn bộ ảnh chụp màn hình.' }
+          ]
+        }
+      },
+      {
+        badge: '06 • Bài tập 4 – Bài 6',
+        icon: 'fa-solid fa-shield-halved',
+        badgeCls: 'bg-[#f2c997]/15 text-[#fce1bf] border-[#f2c997]/25',
+        iconCls: 'text-[#f2c997]/80',
+        title: 'An toàn và liêm chính học thuật trong môi trường số',
+        subtitle: '6.4: Chính sách AI & 7 nguyên tắc cá nhân',
+        pdfFile: 'BT4-Bai06.pdf',
+        pdfCandidates: ['BT4-Bai06.pdf', 'BT4-Bai06_2.pdf', 'pdf/BT4-Bai06.pdf'],
+        pages: 4,
+        goal: 'Phân tích chính sách & đạo đức AI (Thông tư 49/2026/TT-BGDĐT, tham chiếu VinUniversity), thực hành Hóa hữu cơ (SEAr halogen) với ChatGPT và đề xuất 7 nguyên tắc cá nhân.',
+        process: 'Đối chiếu khung pháp lý tại HUS - ĐHQGHN; ghi nhật ký 3 prompt phân tích hiệu ứng -I và +M trên vòng benzen thế halogen; tách bạch ranh giới hỗ trợ vs gian lận, sở hữu trí tuệ và ban hành bộ 7 nguyên tắc cá nhân.',
+        product: 'File PDF báo cáo kèm infographic tóm tắt.',
+        links: [
+          { type: 'pdf', label: 'PDF', target: { projIdx: 5, pageIdx: 0 }, note: 'File PDF báo cáo sử dụng AI có trách nhiệm.' }
+        ],
+        pdfReport: {
+          meta: 'Đơn vị: HUS - ĐHQGHN • Chủ đề thực hành: SEAr halogen (-I vs +M) • Thời điểm: Tháng 12/2026',
+          summary: 'Khẳng định AI không thay thế trách nhiệm học thuật. Trong phản ứng SEAr, -I chi phối xu hướng giảm hoạt tính tổng thể còn +M góp phần định hướng ortho/para; không đánh đồng định hướng với hoạt hóa vòng.',
+          highlights: [
+            'Căn cứ: Thông tư 49/2026/TT-BGDĐT (hiệu lực 15/8/2026), Luật GDĐH 125/2025/QH15, tham chiếu VinUniversity',
+            'Nhật ký 3 prompt: giải thích cơ chế, phản biện thứ tự F/Cl/Br/I, viết lại cho sinh viên năm nhất',
+            '7 nguyên tắc: Đúng mục tiêu • Không ủy quyền tư duy • Kiểm chứng khoa học • Minh bạch • Sở hữu trí tuệ • Bảo vệ dữ liệu • Chịu trách nhiệm cuối cùng'
+          ],
+          tables: [
+            {
+              caption: 'Tài liệu tham khảo & căn cứ pháp lý trong BT4-Bai06.pdf',
+              headers: ['Mã', 'Nguồn căn cứ', 'Nội dung chính'],
+              rows: [
+                ['[1]', 'Thông tư 49/2026/TT-BGDĐT', 'Ứng dụng công nghệ trong giáo dục đại học & nghề nghiệp (hiệu lực 15/8/2026)'],
+                ['[2]', 'Bộ KH&CN (2026)', 'Hướng dẫn liêm chính khoa học & đạo đức nghề nghiệp'],
+                ['[3]', 'VinUniversity (2024)', 'Chính sách tham chiếu về minh bạch, khai báo & kiểm chứng AI'],
+                ['[4]', 'Luật GDĐH 125/2025/QH15', 'Khái niệm liêm chính học thuật tại Điều 3']
+              ]
+            }
+          ],
+          pagesContent: [
+            { page: 1, title: 'Trang 1 — Tóm tắt & phân tích chính sách AI tại HUS', text: 'Bối cảnh áp dụng cho sinh viên Hóa học HUS, đối chiếu Thông tư 49/2026/TT-BGDĐT và tài liệu tham chiếu VinUniversity.' },
+            { page: 2, title: 'Trang 2 — Thực hành SEAr halogen & nhật ký 3 prompt', text: 'Phân biệt hiệu ứng -I (tốc độ/hoạt tính) và +M (định hướng ortho/para), chỉnh sửa diễn đạt tránh ngộ nhận hoạt hóa vòng.' },
+            { page: 3, title: 'Trang 3 — Đạo đức, 7 nguyên tắc cá nhân & tài liệu [1]–[4]', text: 'Ranh giới hỗ trợ hợp lý vs gian lận, quyền sở hữu trí tuệ, bộ 7 nguyên tắc cá nhân và danh mục căn cứ pháp lý.' },
+            { page: 4, title: 'Trang 4 — Infographic tóm tắt: Dùng AI có trách nhiệm', text: 'Sơ đồ 4 bước (Tự làm → Hỏi AI → Kiểm chứng → Khai báo), Nên/Không nên làm, ví dụ SEAr và 7 nguyên tắc.' }
+          ]
+        }
+      }
+    ];
+
+    let currentPdfIdx = 0;
+    let currentPdfDocKey = 'report';
+    let currentLocalPdfUrl = '';
+
+    function getActivePdfDoc(idx, docKey = 'report') {
+      const p = PROJECTS_DATA[idx];
+      if (!p) return null;
+      if (docKey === 'slides' && p.slideDeck) {
+        return {
+          proj: p,
+          docKey: 'slides',
+          pdfFile: p.slideDeck.pdfFile,
+          pages: p.slideDeck.pages,
+          title: `${p.title} — Slide thuyết trình`,
+          report: p.slideDeck
+        };
+      }
+      return {
+        proj: p,
+        docKey: 'report',
+        pdfFile: p.pdfFile,
+        pages: p.pages,
+        title: p.title,
+        report: p.pdfReport
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightQuery(text, query) {
+      const safeText = escapeHtml(text);
+      if (!query) return safeText;
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQuery})`, 'gi');
+      return safeText.replace(regex, '<mark class="bg-[#f2c997]/30 text-[#fffaf4] px-0.5 rounded">$1</mark>');
+    }
+
+    function getProjectLinks(p, idx) {
+      if (Array.isArray(p.links) && p.links.length) {
+        return p.links.map((lk) => ({
+          type: lk.type || 'pdf',
+          label: lk.type === 'link' ? 'Link ảnh' : (lk.target?.docKey === 'slides' ? 'PDF Slide' : 'PDF'),
+          url: lk.url || '',
+          docKey: lk.target?.docKey || 'report',
+          note: lk.note || p.pdfFile
+        }));
+      }
+      if (Array.isArray(p.chips) && p.chips.length) {
+        return p.chips.map((ch) => ({
+          type: ch.action === 'link' && ch.url ? 'link' : 'pdf',
+          label: ch.action === 'link' && ch.url ? 'Link ảnh' : 'PDF',
+          url: ch.url || '',
+          docKey: 'report',
+          note: ch.note || p.pdfFile
+        }));
+      }
+      return [{
+        type: 'pdf',
+        label: 'PDF',
+        url: '',
+        docKey: 'report',
+        note: p.pdfFile || ''
+      }];
+    }
+
+    function renderLinkButtons(links, projIdx, variant = 'card') {
+      return links.map((lk) => {
+        if (lk.type === 'link' && lk.url) {
+          const cls = variant === 'details'
+            ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#a8c5f0]/15 hover:bg-[#a8c5f0]/25 text-[#c3d9fa] border border-[#a8c5f0]/30 text-[11px] font-medium'
+            : 'px-3 py-1.5 rounded-full text-xs bg-[#fff8f0]/10 hover:bg-[#fff8f0]/18 text-[#c3d9fa] border border-[#fff8f0]/15 transition-colors';
+          return `<a href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="${cls}">
+            <i class="fa-solid fa-arrow-up-right-from-square mr-1 text-[#a8c5f0]"></i>Link ảnh
+          </a>`;
+        }
+        const proj = PROJECTS_DATA[projIdx];
+        const docKey = lk.docKey || 'report';
+        const pdfFile = (docKey === 'slides' && proj?.slideDeck?.pdfFile)
+          ? proj.slideDeck.pdfFile
+          : (proj?.pdfFile || '');
+        const btnText = docKey === 'slides' ? 'PDF Slide' : 'PDF';
+        const cls = variant === 'details'
+          ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f2c997]/18 hover:bg-[#f2c997]/28 text-[#fce1bf] border border-[#f2c997]/35 text-[11px] font-medium'
+          : 'px-3 py-1.5 rounded-full text-xs bg-[#fff8f0]/10 hover:bg-[#fff8f0]/18 text-[#fffaf4] border border-[#fff8f0]/15 transition-colors';
+        return `<a href="${escapeHtml(encodeURI(pdfFile))}" onclick="return handlePdfLinkClick(event, ${projIdx}, '${docKey}')" class="${cls}">
+          <i class="fa-regular fa-file-pdf mr-1 text-[#f2c997]"></i>${btnText}
+        </a>`;
+      }).join('');
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      if (!grid) return;
+      grid.innerHTML = PROJECTS_DATA.map((p, idx) => {
+        const links = getProjectLinks(p, idx);
+        return `
+        <article class="glass-card p-6 flex flex-col justify-between gap-4 reveal visible">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase border ${p.badgeCls}">${p.badge}</span>
+              <i class="${p.icon} ${p.iconCls}"></i>
+            </div>
+            <h3 class="font-serif text-lg sm:text-xl font-semibold text-[#fffaf4] leading-snug">${p.title}</h3>
+            <p class="text-xs italic text-[#e8b5c2]/90">${p.subtitle}</p>
+
+            <div class="space-y-2 pt-1">
+              <details class="proj-acc rounded-xl bg-[#fff8f0]/[0.04] border border-[#fff8f0]/10" open>
+                <summary class="px-3 py-2 text-xs font-medium text-[#f2c997] cursor-pointer flex items-center justify-between">
+                  <span><i class="fa-solid fa-bullseye mr-1.5"></i>Mục tiêu</span>
+                  <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
+                </summary>
+                <div class="px-3 pb-2.5 text-xs text-[#e9dfd3]/85 leading-relaxed">${p.goal}</div>
+              </details>
+
+              <details class="proj-acc rounded-xl bg-[#fff8f0]/[0.04] border border-[#fff8f0]/10">
+                <summary class="px-3 py-2 text-xs font-medium text-[#a8c5f0] cursor-pointer flex items-center justify-between">
+                  <span><i class="fa-solid fa-list-check mr-1.5"></i>Quá trình thực hiện</span>
+                  <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
+                </summary>
+                <div class="px-3 pb-2.5 text-xs text-[#e9dfd3]/85 leading-relaxed">${p.process}</div>
+              </details>
+
+              <details class="proj-acc rounded-xl bg-[#fff8f0]/[0.04] border border-[#fff8f0]/10" open>
+                <summary class="px-3 py-2 text-xs font-medium text-[#e8b5c2] cursor-pointer flex items-center justify-between">
+                  <span><i class="fa-solid fa-box-open mr-1.5"></i>Sản phẩm &amp; liên kết</span>
+                  <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
+                </summary>
+                <div class="px-3 pb-3 space-y-2.5">
+                  <p class="text-xs text-[#e9dfd3]/85 leading-relaxed">${p.product}</p>
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${renderLinkButtons(links, idx, 'card')}
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-[#fff8f0]/10">
+            <button type="button" onclick="openProjectDetail(${idx})" class="text-xs font-medium text-[#f2c997] hover:text-[#ffe1bc] transition-colors">
+              Xem full &rarr;
+            </button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function openProjectDetail(idx) {
+      const p = PROJECTS_DATA[idx];
+      const modal = document.getElementById('project-modal');
+      if (!p || !modal) return;
+
+      document.getElementById('pm-badge').textContent = p.badge;
+      document.getElementById('pm-title').textContent = p.title;
+      document.getElementById('pm-sub').textContent = p.subtitle;
+      document.getElementById('pm-pdf-meta').textContent = `${p.pages} trang`;
+      document.getElementById('pm-goal').textContent = p.goal;
+      document.getElementById('pm-process').textContent = p.process;
+      document.getElementById('pm-product').textContent = p.product;
+
+      const openPdfBtn = document.getElementById('pm-open-pdf-btn');
+      if (openPdfBtn) {
+        openPdfBtn.onclick = () => {
+          openPdfReader(idx, 0, 'report');
+        };
+      }
+
+      const links = getProjectLinks(p, idx);
+      const chipsEl = document.getElementById('pm-chips');
+      if (chipsEl) {
+        chipsEl.innerHTML = `
+          <p class="text-[11px] uppercase tracking-wider text-[#f2c997] font-semibold">Tài liệu &amp; liên kết</p>
+          <div class="flex flex-wrap items-center gap-2">${renderLinkButtons(links, idx, 'details')}</div>
+        `;
+      }
+
+      modal.classList.add('open');
+    }
+
+    function closeProjectDetail() {
+      document.getElementById('project-modal')?.classList.remove('open');
+    }
+
+    function isSandboxedCanvasPreview() {
+      const proto = window.location.protocol;
+      const host = window.location.hostname || '';
+      return proto === 'blob:' || proto === 'data:' || host.includes('usercontent') || host.includes('sandbox');
+    }
+
+    function renderPdfFallbackModal(docInfo, statusMsg) {
+      const modal = document.getElementById('pdf-reader-modal');
+      const frameWrap = document.getElementById('pdf-live-frame-wrap');
+      const frame = document.getElementById('pdf-live-frame');
+      const fallbackView = document.getElementById('pdf-fallback-view');
+      const badge = document.getElementById('pdf-doc-badge');
+      const title = document.getElementById('pdf-doc-title');
+      const statusText = document.getElementById('pdf-status-text');
+      const metaText = document.getElementById('pdf-meta-text');
+      const summaryEl = document.getElementById('pdf-summary');
+      const highlightsEl = document.getElementById('pdf-highlights');
+      const tablesEl = document.getElementById('pdf-tables');
+      const pagesEl = document.getElementById('pdf-pages-list');
+      if (!modal || !docInfo) return;
+
+      const report = docInfo.report || {};
+      const unifiedTitle = `${docInfo.proj.badge} — ${docInfo.title} | Nguyễn Quang Huy`;
+      document.title = unifiedTitle;
+      if (badge) badge.textContent = `${docInfo.proj.badge} • ${docInfo.pages} TRANG`;
+      if (title) title.textContent = docInfo.title;
+      if (statusText) statusText.textContent = statusMsg;
+      if (metaText) metaText.textContent = report.meta || '';
+
+      if (tablesEl) {
+        const tables = Array.isArray(report.tables) ? report.tables : [];
+        tablesEl.innerHTML = tables.map((tbl) => {
+          const headers = (tbl.headers || []).map((h) => `<th class="px-3 py-2 text-left font-semibold text-[#f2c997] border-b border-[#fff8f0]/15">${escapeHtml(h)}</th>`).join('');
+          const rows = (tbl.rows || []).map((r) => `<tr>${r.map((c) => `<td class="px-3 py-2 text-[#e9dfd3]/90 border-b border-[#fff8f0]/10">${escapeHtml(c)}</td>`).join('')}</tr>`).join('');
+          return `<div class="space-y-2">
+            ${tbl.caption ? `<p class="text-[11px] uppercase tracking-wider text-[#f2c997] font-semibold">${escapeHtml(tbl.caption)}</p>` : ''}
+            <div class="overflow-x-auto rounded-xl border border-[#fff8f0]/12 bg-[#0e1324]/60">
+              <table class="w-full text-xs border-collapse">
+                <thead><tr>${headers}</tr></thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      if (pagesEl) {
+        const pages = Array.isArray(report.pagesContent) ? report.pagesContent : [];
+        pagesEl.innerHTML = pages.map((pg) => `
+          <div class="p-3.5 rounded-xl bg-[#fff8f0]/[0.04] border border-[#fff8f0]/10 space-y-1">
+            <p class="text-xs font-semibold text-[#fce1bf]">${escapeHtml(pg.title || `Trang ${pg.page}`)}</p>
+            <p class="text-xs text-[#e9dfd3]/80 leading-relaxed">${escapeHtml(pg.text || '')}</p>
+          </div>
+        `).join('');
+      }
+
+      modal.classList.add('open');
+    }
+
+    async function resolveAvailablePdfUrl(docInfo) {
+      const list = Array.isArray(docInfo?.report?.pdfCandidates) && docInfo.report.pdfCandidates.length
+        ? docInfo.report.pdfCandidates
+        : (Array.isArray(docInfo?.proj?.pdfCandidates) && docInfo.proj.pdfCandidates.length
+          ? docInfo.proj.pdfCandidates
+          : [docInfo?.pdfFile].filter(Boolean));
+
+      for (const candidate of list) {
+        const encoded = encodeURI(candidate);
+        try {
+          const res = await fetch(encoded, { method: 'HEAD' });
+          const contentType = res.headers.get('content-type') || '';
+          if (res.ok && contentType.toLowerCase().includes('application/pdf')) {
+            return { file: candidate, url: encoded };
+          }
+        } catch (_err) {
+          // Try next candidate
+        }
+      }
+      return null;
+    }
+
+    function handlePdfLinkClick(event, idx, docKey = 'report') {
+      event.preventDefault();
+      openPdfReader(idx, 0, docKey);
+      return false;
+    }
+
+    async function openPdfReader(idx, _pageIdx = -1, docKey = 'report') {
+      const docInfo = getActivePdfDoc(idx, docKey);
+      if (!docInfo) return;
+      currentPdfIdx = idx;
+      currentPdfDocKey = docKey;
+
+      // Đồng bộ document.title khi đang mở modal để tên cửa sổ/trình duyệt thống nhất
+      const prevTitle = document.datasetPrevTitle || document.title;
+      document.datasetPrevTitle = prevTitle;
+      const unifiedTitle = `${docInfo.proj.badge} — ${docInfo.title} | Nguyễn Quang Huy`;
+      document.title = unifiedTitle;
+
+      const pdfFile = docInfo.pdfFile || '';
+      if (isSandboxedCanvasPreview() || !pdfFile) {
+        renderPdfFallbackModal(
+          docInfo,
+          `Bản xem trước trong Canvas (${pdfFile || 'PDF'}).`
+        );
+        return;
+      }
+
+      const resolved = await resolveAvailablePdfUrl(docInfo);
+      if (resolved) {
+        const modal = document.getElementById('pdf-reader-modal');
+        const frameWrap = document.getElementById('pdf-live-frame-wrap');
+        const frame = document.getElementById('pdf-live-frame');
+        const fallbackView = document.getElementById('pdf-fallback-view');
+        const statusText = document.getElementById('pdf-status-text');
+        if (modal && frame && frameWrap) {
+          document.getElementById('pdf-doc-badge').textContent = `${docInfo.proj.badge} • ${docInfo.pages} TRANG`;
+          document.getElementById('pdf-doc-title').textContent = docInfo.title;
+          if (statusText) statusText.textContent = `Đang hiển thị tệp PDF: ${resolved.file}`;
+          frame.src = `${resolved.url}#toolbar=1&navpanes=0`;
+          frameWrap.classList.remove('hidden');
+          fallbackView?.classList.add('hidden');
+          modal.classList.add('open');
+          return;
+        }
+      }
+
+      renderPdfFallbackModal(
+        docInfo,
+        `Chưa tìm thấy ${pdfFile} trên GitHub Pages — kiểm tra lại tên file trong repo.`
+      );
+    }
+
+    function closePdfReader() {
+      const modal = document.getElementById('pdf-reader-modal');
+      const frame = document.getElementById('pdf-live-frame');
+      if (frame) frame.src = '';
+      if (currentLocalPdfUrl) {
+        URL.revokeObjectURL(currentLocalPdfUrl);
+        currentLocalPdfUrl = '';
+      }
+      if (document.datasetPrevTitle) {
+        document.title = document.datasetPrevTitle;
+      }
+      modal?.classList.remove('open');
+    }
+
+    renderProjects();
+
+    // 6. Lightbox controls
+    function openLightbox(el) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      if (!lb || !img || !el) return;
+      img.src = el.currentSrc || el.src;
+      if (cap) cap.textContent = el.dataset.caption || el.alt || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox')?.classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeProjectDetail();
+        closePdfReader();
+      }
+    });
+  </script>
+<script>
+  (() => {
+    const splash = document.getElementById('intro-splash');
+    const btn = document.getElementById('intro-start-btn');
+    if (!splash || !btn) return;
+
+    splash.querySelectorAll('.intro-orb-node').forEach((node) => {
+      const label = node.querySelector('.intro-orb-label');
+      const pool = (node.dataset.labels || '').split('|').map((s) => s.trim()).filter(Boolean);
+      let idx = 0;
+      node.addEventListener('click', () => {
+        if (!label || !pool.length) return;
+        idx = (idx + 1) % pool.length;
+        label.textContent = pool[idx];
+      });
+    });
+
+    const enter = () => {
+      if (splash.classList.contains('is-opening')) return;
+      splash.classList.add('is-opening');
+      document.body.classList.remove('intro-locked');
+      setTimeout(() => splash.remove(), 1400);
+    };
+
+    btn.addEventListener('click', enter);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        enter();
+      }
+    }, { once: true });
+  })();
+</script></body>
+</html>
